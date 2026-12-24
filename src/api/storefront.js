@@ -40,10 +40,10 @@ export function mapStoreProduct(product) {
   const images = Array.isArray(product?.images) ? product.images.map((image) => typeof image === 'string' ? image : image?.url).filter(Boolean) : []
   const imageUrls = images.length ? images : (product?.imageUrl ? [product.imageUrl] : [])
   return {
-    id: product?.id, productId: product?.id, vendorId: product?.vendorId, vendorName: product?.vendorName || '', name: product?.name || '',
+    id: product?.id, productId: product?.id, name: product?.name || '',
     description: product?.description || '', category: product?.metadata?.categoryLabel || (typeof product?.category === 'object' ? (product.category?.name || product.category?.slug || 'عام') : (product?.category || 'عام')),
     images: imageUrls, image: imageUrls[0] || '', price, oldPrice: compareAtPrice > price ? compareAtPrice : null, currency: product?.currency || 'EGP',
-    stockQuantity: Number.isFinite(stockQuantity) && stockQuantity >= 0 ? stockQuantity : 0, seller: product?.sellerName || product?.vendorName || 'تاجر معتمد',
+    stockQuantity: Number.isFinite(stockQuantity) && stockQuantity >= 0 ? stockQuantity : 0, seller: product?.sellerName || 'متجر',
     trustedSeller: Boolean(product?.trustedSeller), badge: product?.badge || '', freeShipping: Boolean(product?.freeShipping), flashDeal: Boolean(product?.isFlashDeal), rating: 0, reviews: 0,
     weight: weightGrams ? `${new Intl.NumberFormat('ar-EG').format(weightGrams)} جم` : '',
   }
@@ -92,7 +92,7 @@ export async function fetchStorefrontProducts(options = {}) {
 }
 
 export function createStoreOrder({ customer, address, items, customerNote = '', fcmToken, notificationConsent = false, platform }) {
-  return request('/checkout', { method: 'POST', body: { customer, address, items: items.map((item) => ({ productId: item.productId, vendorId: item.vendorId, quantity: item.quantity })), customerNote, ...(notificationConsent ? { fcmToken: fcmToken || null, notificationConsent: true, platform } : {}) } })
+  return request('/checkout', { method: 'POST', body: { customer, address, items: items.map((item) => ({ productId: item.productId, quantity: item.quantity })), customerNote, ...(notificationConsent ? { fcmToken: fcmToken || null, notificationConsent: true, platform } : {}) } })
 }
 
 export function registerCustomerNotificationToken({ token, platform, appVersion, governorate }) {

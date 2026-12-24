@@ -8,7 +8,7 @@ function readCachedCart() {
     const value = JSON.parse(localStorage.getItem(CART_CACHE_KEY) || '[]');
     if (!Array.isArray(value)) return [];
     // Discard legacy demo/Firebase cart rows that have no real tenant/product identity.
-    return value.filter((item) => item && item.vendorId && item.productId && Number(item.quantity) > 0);
+    return value.filter((item) => item && item.productId && Number(item.quantity) > 0);
   } catch {
     return [];
   }

@@ -99,7 +99,7 @@ export default function ProductCard({ product, onAddToCart, compact }) {
         {/* Seller */}
         <div className="flex items-center gap-1 mb-3 text-[11px] text-gray-500">
           <span>تباع بواسطة:</span>
-          <span className="font-semibold text-gray-700">{product.seller || product.vendorName || 'تاجر معتمد'}</span>
+          <span className="font-semibold text-gray-700">{product.seller || 'متجر'}</span>
           {product.trustedSeller && (<BadgeCheck size={13} className="text-brand-600"/>)}
         </div>
 

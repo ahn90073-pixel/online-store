@@ -63,10 +63,10 @@ export async function saveCachedStorefrontProducts(products) {
     try {
       await db.run('DELETE FROM storefront_products', [], false);
       const rows = products
-        .filter((product) => product?.vendorId && (product?.productId || product?.id))
+        .filter((product) => product?.productId || product?.id)
         .map((product, position) => ({
           statement: 'INSERT INTO storefront_products (product_id, position, payload) VALUES (?, ?, ?)',
-          values: [`${product.vendorId}:${product.productId || product.id}`, position, JSON.stringify(product)],
+          values: [product.productId || product.id, position, JSON.stringify(product)],
         }));
       if (rows.length) await db.executeSet(rows, false);
       await db.run(

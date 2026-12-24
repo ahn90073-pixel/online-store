@@ -88,8 +88,8 @@ function Storefront() {
     try {
       const result = await fetchStorefrontProductsPage({ page: pageInfo.page + 1, limit: 40 });
       setAllProducts((previous) => {
-        const known = new Set(previous.map((item) => `${item.vendorId}:${item.productId}`));
-        return previous.concat(result.items.filter((item) => !known.has(`${item.vendorId}:${item.productId}`)));
+        const known = new Set(previous.map((item) => item.productId));
+        return previous.concat(result.items.filter((item) => !known.has(item.productId)));
       });
       setPageInfo(result);
     } catch (error) { setProductsError(error.message || 'تعذر تحميل المزيد من المنتجات.'); }
@@ -113,8 +113,8 @@ function Storefront() {
     return [...catalogCategories, ...apiCategories.filter((category) => !catalogCategories.some((item) => item.name === category.name))];
   }, [allProducts]);
   const handleAddToCart = useCallback((product) => {
-    if (!product?.vendorId || !product?.productId || Number(product.stockQuantity) < 1) return showToast('هذا المنتج غير متاح للشراء حاليًا');
-    addToCart({ id: `${product.vendorId}:${product.productId}`, productId: product.productId, vendorId: product.vendorId, vendorName: product.vendorName, name: product.name, price: product.price, currency: product.currency, image: product.image, stockQuantity: product.stockQuantity, seller: product.seller, quantity: 1 });
+    if (!product?.productId || Number(product.stockQuantity) < 1) return showToast('هذا المنتج غير متاح للشراء حاليًا');
+    addToCart({ id: product.productId, productId: product.productId, name: product.name, price: product.price, currency: product.currency, image: product.image, stockQuantity: product.stockQuantity, seller: product.seller, quantity: 1 });
     showToast('تمت الإضافة إلى السلة بنجاح');
   }, [addToCart, showToast]);
   const handleCategorySelect = useCallback((category) => { setSelectedCategory(category || 'all'); setSearchQuery(''); }, []);
@@ -126,7 +126,7 @@ function Storefront() {
     const search = debouncedSearch.toLocaleLowerCase();
     return allProducts.filter((product) => {
       const matchesCategory = selectedCategory === 'all' || (selectedCategory === 'flash' ? product.flashDeal : product.category === selectedCategory);
-      const haystack = `${product.name} ${product.category} ${product.seller} ${product.vendorName} ${product.description}`.toLocaleLowerCase();
+      const haystack = `${product.name} ${product.category} ${product.seller} ${product.description}`.toLocaleLowerCase();
       return matchesCategory && (!search || haystack.includes(search));
     });
   }, [allProducts, debouncedSearch, selectedCategory]);
